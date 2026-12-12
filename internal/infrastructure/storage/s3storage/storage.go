@@ -241,6 +241,9 @@ func (s *Storage) PutObject(ctx context.Context, objectKey string, contentType s
 	return nil
 }
 
+// maxObjectReadBytes bounds the up-front buffer allocation in GetObject.
+const maxObjectReadBytes = 128 << 20
+
 // GetObject implements appmedia.Storage.
 func (s *Storage) GetObject(ctx context.Context, objectKey string) ([]byte, string, error) {
 	reader, err := s.OpenObject(ctx, objectKey)
@@ -249,7 +252,16 @@ func (s *Storage) GetObject(ctx context.Context, objectKey string) ([]byte, stri
 	}
 	defer reader.Body.Close()
 
-	data, err := io.ReadAll(reader.Body)
+	// Pre-size the buffer when the length is known so io.ReadAll's doubling
+	// growth does not transiently hold ~2x the object in memory.
+	var data []byte
+	if reader.ByteSize > 0 && reader.ByteSize <= maxObjectReadBytes {
+		buf := bytes.NewBuffer(make([]byte, 0, reader.ByteSize+bytes.MinRead))
+		_, err = buf.ReadFrom(reader.Body)
+		data = buf.Bytes()
+	} else {
+		data, err = io.ReadAll(reader.Body)
+	}
 	if err != nil {
 		if mapped := mapContextError(err); mapped != nil {
 			return nil, "", mapped

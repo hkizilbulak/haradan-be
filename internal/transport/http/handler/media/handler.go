@@ -2,6 +2,7 @@
 package media
 
 import (
+	"bytes"
 	"context"
 	"io"
 	"log/slog"
@@ -89,6 +90,26 @@ func (h *Handler) ConfirmMediaUpload(c *gin.Context, assetID generated.AssetIdPa
 	c.JSON(http.StatusAccepted, mapProcessingView(out))
 }
 
+// maxConcurrentUploads bounds in-memory direct uploads per API process.
+const maxConcurrentUploads = 4
+
+var uploadSlots = make(chan struct{}, maxConcurrentUploads)
+
+// readUploadBody reads at most limit bytes. When the client declared a length
+// the buffer is allocated once at that size, avoiding io.ReadAll's doubling
+// growth that would transiently hold ~2x the upload.
+func readUploadBody(r io.Reader, declared, limit int64) ([]byte, error) {
+	limited := io.LimitReader(r, limit)
+	if declared <= 0 || declared >= limit {
+		return io.ReadAll(limited)
+	}
+	buf := bytes.NewBuffer(make([]byte, 0, declared+bytes.MinRead))
+	if _, err := buf.ReadFrom(limited); err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
+}
+
 // PutMediaAssetContent handles PUT /v1/media/assets/{assetId}/content.
 // Browser clients that cannot reach B2 directly (CORS) upload bytes here; the
 // server writes to storage with PutObject, then the client calls confirm.
@@ -112,7 +133,24 @@ func (h *Handler) PutMediaAssetContent(c *gin.Context) {
 	}
 	contentType = strings.TrimSpace(contentType)
 	const maxRead = (64 << 20) + 1
-	body, err := io.ReadAll(io.LimitReader(c.Request.Body, maxRead))
+	if c.Request.ContentLength >= maxRead {
+		h.respond(c, h.logger, apperr.Validation("Geçersiz istek.", apperr.FieldError{
+			Field:   "body",
+			Message: "Dosya izin verilen boyuttan büyük.",
+		}))
+		return
+	}
+
+	// Each in-flight upload holds its whole body in memory; cap how many run at
+	// once so parallel uploads cannot multiply the API's heap.
+	select {
+	case uploadSlots <- struct{}{}:
+		defer func() { <-uploadSlots }()
+	case <-c.Request.Context().Done():
+		return
+	}
+
+	body, err := readUploadBody(c.Request.Body, c.Request.ContentLength, maxRead)
 	if err != nil {
 		h.respond(c, h.logger, apperr.Validation("Geçersiz istek.", apperr.FieldError{
 			Field:   "body",

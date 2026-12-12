@@ -252,6 +252,9 @@ func validateRawImage(raw []byte, declaredType string) (decodedImage, error) {
 	if cfg.Width <= 0 || cfg.Height <= 0 {
 		return decodedImage{}, validationImage(invalidImageMessage, "file")
 	}
+	if int64(cfg.Width)*int64(cfg.Height) > domainmedia.MaxImagePixels {
+		return decodedImage{}, validationImage(imageTooLargeMessage, "file")
+	}
 
 	return decodedImage{
 		ContentType: actual,

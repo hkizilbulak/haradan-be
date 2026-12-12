@@ -59,6 +59,7 @@ import (
 	"github.com/hkizilbulak/haradan-be/internal/infrastructure/storage/s3storage"
 	"github.com/hkizilbulak/haradan-be/internal/infrastructure/turkiyeapi"
 	"github.com/hkizilbulak/haradan-be/internal/platform/database"
+	"github.com/hkizilbulak/haradan-be/internal/platform/debugserver"
 	applogger "github.com/hkizilbulak/haradan-be/internal/platform/logger"
 	"github.com/hkizilbulak/haradan-be/internal/platform/migration"
 	"github.com/hkizilbulak/haradan-be/internal/platform/security/password"
@@ -86,6 +87,7 @@ func run() error {
 	}
 
 	log := applogger.New(cfg.AppEnv)
+	debugserver.StartFromEnv("PPROF_ADDR", log)
 
 	if err := applyMigrations(cfg.DatabaseURL, cfg.DBHealthTimeout, log); err != nil {
 		return fmt.Errorf("migrate: %w", err)

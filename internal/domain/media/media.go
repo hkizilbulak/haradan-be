@@ -80,6 +80,11 @@ const (
 // MaxUploadBytes is the server-side security ceiling for uploads (64 MiB).
 const MaxUploadBytes int64 = 67108864
 
+// MaxImagePixels caps width×height of an image before it is fully decoded.
+// A decoded RGBA image costs ~4 bytes per pixel, so 40 MP is ~160 MiB; larger
+// images (or small "decompression bomb" files) are rejected before decoding.
+const MaxImagePixels int64 = 40_000_000
+
 // Fixed advert transform dimensions (fit / aspect ratio preserved).
 const (
 	ProfileHomepageWidth  = 340

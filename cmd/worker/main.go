@@ -28,6 +28,7 @@ import (
 	"github.com/hkizilbulak/haradan-be/internal/infrastructure/storage/s3storage"
 	tjkclient "github.com/hkizilbulak/haradan-be/internal/infrastructure/tjk"
 	"github.com/hkizilbulak/haradan-be/internal/platform/database"
+	"github.com/hkizilbulak/haradan-be/internal/platform/debugserver"
 	applogger "github.com/hkizilbulak/haradan-be/internal/platform/logger"
 )
 
@@ -48,6 +49,7 @@ func run() error {
 		return fmt.Errorf("load config: %w", err)
 	}
 	log := applogger.New(cfg.AppEnv)
+	debugserver.StartFromEnv("WORKER_PPROF_ADDR", log)
 
 	workerID := cfg.WorkerID
 	if workerID == "" {
