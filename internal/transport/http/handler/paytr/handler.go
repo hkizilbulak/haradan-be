@@ -11,6 +11,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"github.com/hkizilbulak/haradan-be/internal/application/authz"
 	apppaytr "github.com/hkizilbulak/haradan-be/internal/application/paytr"
 	"github.com/hkizilbulak/haradan-be/internal/domain/apperr"
 	domainpackaging "github.com/hkizilbulak/haradan-be/internal/domain/packaging"
@@ -68,8 +69,10 @@ func (h *Handler) ListAdminAdvertPayments(c *gin.Context, advertID int64) {
 		h.respond(c, h.logger, apperr.Unauthenticated(apperr.CodeUnauthenticated, "Kimlik doğrulama gerekli."))
 		return
 	}
-	// TODO: Replace with proper role check for admin (e.g., authz.RequireAdminBO)
-	_ = principal // Placeholder for BO check if it's done upstream or here
+	if err := authz.RequireAdminBO(principal); err != nil {
+		h.respond(c, h.logger, err)
+		return
+	}
 
 	charges, err := h.service.ListAdvertCharges(c.Request.Context(), advertID)
 	if err != nil {

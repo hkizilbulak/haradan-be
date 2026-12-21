@@ -406,7 +406,7 @@ func (r *Repository) FindBestActiveCampaignForExpiry(
 ) (domaincampaign.Campaign, bool, error) {
 	const q = `
 SELECT id, code, name, event_type, source_package_id, target_package_id, title, description,
-email_subject, email_heading, email_body, cta_label, cta_url, badge_text, image_asset_id,
+email_subject, email_heading, email_body, email_provider_template_id, cta_label, cta_url, badge_text, image_asset_id,
 display_original_price_amount_minor, display_campaign_price_amount_minor, currency_code,
 starts_at, ends_at, is_active, created_by_user_id, version, created_at, updated_at
 FROM hrd_campaigns
@@ -655,7 +655,7 @@ func scanCampaign(row rowScanner) (domaincampaign.Campaign, error) {
 	)
 	if err := row.Scan(
 		&c.ID, &c.Code, &c.Name, &eventType, &c.SourcePackageID, &c.TargetPackageID, &c.Title, &c.Description,
-		&c.EmailSubject, &c.EmailHeading, &c.EmailBody, &c.CTALabel, &c.CTAURL, &c.BadgeText, &c.ImageAssetID,
+		&c.EmailSubject, &c.EmailHeading, &c.EmailBody, &c.EmailProviderTemplateID, &c.CTALabel, &c.CTAURL, &c.BadgeText, &c.ImageAssetID,
 		&c.DisplayOriginalPriceAmountMinor, &c.DisplayCampaignPriceAmountMinor, &c.CurrencyCode,
 		&c.StartsAt, &c.EndsAt, &c.IsActive, &c.CreatedByUserID, &c.Version, &c.CreatedAt, &c.UpdatedAt,
 	); err != nil {

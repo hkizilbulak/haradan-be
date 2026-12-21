@@ -133,7 +133,7 @@ paths:
         '204':
           description: No Content
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -174,7 +174,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ModerationQueueResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -225,7 +225,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ModerationAdvertDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -276,7 +276,7 @@ paths:
                     type: integer
                     format: int64
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -325,7 +325,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ModerationAdvertDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -386,7 +386,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ModerationAdvertDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -446,7 +446,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ModerationAdvertDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -506,7 +506,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ModerationAdvertDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -566,7 +566,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminBannerListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -725,7 +725,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminBannerDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -769,7 +769,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminBannerDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -825,7 +825,7 @@ paths:
         '204':
           description: Deleted
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -874,7 +874,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminBannerDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -934,7 +934,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminCategoryListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1078,7 +1078,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminCategoryDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1122,7 +1122,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminCategoryDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1182,7 +1182,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminCategoryDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1241,7 +1241,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminCategoryPropertyListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1285,7 +1285,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminCategoryPropertyResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1344,7 +1344,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/SuccessMessageResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1403,7 +1403,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminCategoryPropertyResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1464,7 +1464,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminCategoryPropertyResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1524,7 +1524,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminCategoryDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1584,7 +1584,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/MediaProcessingStatusResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1629,7 +1629,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/MediaProcessingStatusResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1735,7 +1735,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/TJKSyncItemErrorResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1784,7 +1784,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/TJKSyncItemErrorResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1881,7 +1881,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/TJKSyncRunListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1932,7 +1932,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/TJKSyncRunResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1977,7 +1977,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/TJKSyncRunResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -2033,7 +2033,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/TJKSyncItemErrorListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -2089,7 +2089,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminUserListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -2163,7 +2163,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminUserCreateResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -2213,7 +2213,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminUserCreateResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -2266,7 +2266,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminUserDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -2318,7 +2318,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminUserDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -2366,7 +2366,7 @@ paths:
         '204':
           description: User permanently deleted
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -2417,7 +2417,7 @@ paths:
                 items:
                   $ref: '#/components/schemas/UserConsentLog'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -2469,7 +2469,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/SuccessMessageResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -2524,7 +2524,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminUserDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -2583,7 +2583,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/SecurityEventListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -2639,7 +2639,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminUserDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -2702,7 +2702,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PublishedAdvertSearchResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '422':
           $ref: '#/components/responses/ValidationError'
         '500':
@@ -2785,7 +2785,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PublishedAdvertDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '500':
@@ -2835,7 +2835,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdvertCommentListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '500':
@@ -2875,7 +2875,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdvertCommentItem'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '404':
@@ -2940,7 +2940,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/HomepageBootstrapResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '500':
           $ref: '#/components/responses/InternalError'
       security:
@@ -2980,7 +2980,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PublishedAdvertSearchResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '422':
           $ref: '#/components/responses/ValidationError'
         '500':
@@ -3019,7 +3019,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/HomepageShowcaseResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '422':
           $ref: '#/components/responses/ValidationError'
         '500':
@@ -3069,7 +3069,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PublishedAdvertSearchResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '422':
           $ref: '#/components/responses/ValidationError'
         '500':
@@ -3113,7 +3113,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PublishedAdvertSearchResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '422':
           $ref: '#/components/responses/ValidationError'
         '500':
@@ -3155,7 +3155,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/GenericAuthMessageResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '409':
           $ref: '#/components/responses/Conflict'
         '422':
@@ -3197,7 +3197,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AuthTokenResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -3247,7 +3247,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AuthTokenResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -3400,7 +3400,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/GenericAuthMessageResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '409':
           $ref: '#/components/responses/Conflict'
         '422':
@@ -3442,7 +3442,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AuthTokenResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -3487,7 +3487,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/GenericAuthMessageResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '422':
           $ref: '#/components/responses/ValidationError'
         '429':
@@ -3531,7 +3531,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/GenericAuthMessageResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '422':
           $ref: '#/components/responses/ValidationError'
         '429':
@@ -3575,7 +3575,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/GenericAuthMessageResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '409':
           $ref: '#/components/responses/Conflict'
         '500':
@@ -3613,7 +3613,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ActiveBannerListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '422':
           $ref: '#/components/responses/ValidationError'
         '500':
@@ -3671,7 +3671,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/CategoryFormDefinitionResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '409':
@@ -3707,7 +3707,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/DistrictListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '422':
@@ -3754,7 +3754,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/HorseSelectionListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '422':
           $ref: '#/components/responses/ValidationError'
         '500':
@@ -3796,7 +3796,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/HorsePublicDetailResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '500':
@@ -3861,7 +3861,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/MyProfileResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -3909,7 +3909,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/OwnerAdvertResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -3957,7 +3957,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/OwnerAdvertListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4007,7 +4007,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/OwnerAdvertResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4051,7 +4051,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/OwnerAdvertResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4110,7 +4110,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/OwnerAdvertResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4163,7 +4163,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdvertPackageAssignmentView'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4221,7 +4221,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/OwnerAdvertResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4276,7 +4276,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/OwnerAdvertResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4338,7 +4338,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdvertMediaCollectionResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4399,7 +4399,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdvertMediaCollectionResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4458,7 +4458,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdvertMediaCollectionResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4516,7 +4516,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdvertMediaCollectionResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4567,7 +4567,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/OwnerAdvertResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4627,7 +4627,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/OwnerAdvertResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4688,7 +4688,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/OwnerAdvertResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4744,7 +4744,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/OwnerAdvertResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4861,7 +4861,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/FavoriteListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4906,7 +4906,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/FavoriteMutationResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4949,7 +4949,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/FavoriteMutationResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -4990,7 +4990,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/MyNotificationPage'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -5136,7 +5136,7 @@ paths:
         '204':
           description: Success
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -5173,7 +5173,7 @@ paths:
         '204':
           description: Success
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -5219,7 +5219,7 @@ paths:
         '204':
           description: Success
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -5301,7 +5301,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/SessionListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -5342,7 +5342,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/GenericAuthMessageResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -5434,7 +5434,7 @@ paths:
         '304':
           description: Not Modified
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '500':
@@ -5499,7 +5499,7 @@ paths:
         '304':
           description: Not Modified
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '500':
@@ -5543,7 +5543,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/MediaProcessingStatusResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -5589,7 +5589,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/MediaProcessingStatusResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -5717,7 +5717,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ProvinceListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '422':
           $ref: '#/components/responses/ValidationError'
         '500':
@@ -5754,7 +5754,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/DistrictListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '500':
@@ -5872,7 +5872,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PackageAdminView'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -5926,7 +5926,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PackageAdminView'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -5974,7 +5974,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PackageAdminView'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -6029,7 +6029,7 @@ paths:
         '204':
           description: Deleted
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -6083,7 +6083,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdvertPackageAssignmentView'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -6131,7 +6131,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdvertPackageAssignmentView'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -6186,7 +6186,7 @@ paths:
         '204':
           description: No Content
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -6245,7 +6245,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdvertPackageHistoryPage'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -6295,7 +6295,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdminAdvertPaymentListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -6340,7 +6340,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/CampaignPage'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -6405,7 +6405,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/CampaignAdminView'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -6463,7 +6463,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/CampaignAdminView'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -6511,7 +6511,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/CampaignAdminView'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -6606,7 +6606,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/NotificationTemplateAdminView'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -6654,7 +6654,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/NotificationTemplateAdminView'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -6752,7 +6752,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ProviderEmailTemplateVariablesResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -6884,7 +6884,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/JobAdminView'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -6928,7 +6928,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/JobAdminView'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -6989,7 +6989,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/JobRunAcceptedResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -7055,7 +7055,7 @@ paths:
                   message:
                     type: string
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -7100,7 +7100,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/JobHistoryPage'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -7152,7 +7152,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AdvertUrgentActivationView'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -7201,7 +7201,7 @@ paths:
         '204':
           description: No Content
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -7260,7 +7260,7 @@ paths:
         '204':
           description: No Content
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -7305,7 +7305,7 @@ paths:
         '204':
           description: No Content
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -7355,7 +7355,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/StudFarmNoteListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -7406,7 +7406,7 @@ paths:
         '201':
           description: Created
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -7464,7 +7464,7 @@ paths:
         '204':
           description: No Content
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -7515,7 +7515,7 @@ paths:
         '204':
           description: No Content
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -7563,7 +7563,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/StudFarmItem'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -7599,7 +7599,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/StudFarmListResponse'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          '$ref': '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -7628,6 +7628,8 @@ paths:
       - CommunicationTemplates
       summary: List templates
       operationId: ListCommunicationTemplates
+      security:
+      - BearerAuth: []
       responses:
         '200':
           description: OK
@@ -7642,6 +7644,8 @@ paths:
       - CommunicationTemplates
       summary: Create template
       operationId: CreateCommunicationTemplate
+      security:
+      - BearerAuth: []
       requestBody:
         required: true
         content:
@@ -7668,6 +7672,11 @@ paths:
       - CommunicationTemplates
       summary: Update template
       operationId: UpdateCommunicationTemplate
+      security:
+      - BearerAuth: []
+      x-error-codes:
+        '400':
+        - VALIDATION_ERROR
       requestBody:
         required: true
         content:
@@ -7681,14 +7690,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CommunicationTemplate'
+        '400':
+          '$ref': '#/components/responses/BadRequest'
     delete:
       tags:
       - CommunicationTemplates
       summary: Delete template
       operationId: DeleteCommunicationTemplate
+      security:
+      - BearerAuth: []
+      x-error-codes:
+        '400':
+        - VALIDATION_ERROR
       responses:
         '204':
           description: No Content
+        '400':
+          '$ref': '#/components/responses/BadRequest'
   /v1/bank-accounts/active:
     get:
       summary: Get active bank accounts
@@ -7711,7 +7729,7 @@ paths:
       tags:
       - AdminBankAccounts
       security:
-      - AdminSessionAuth: []
+      - BearerAuth: []
       responses:
         '200':
           description: OK
@@ -7727,7 +7745,7 @@ paths:
       tags:
       - AdminBankAccounts
       security:
-      - AdminSessionAuth: []
+      - BearerAuth: []
       requestBody:
         required: true
         content:
@@ -7748,7 +7766,10 @@ paths:
       tags:
       - AdminBankAccounts
       security:
-      - AdminSessionAuth: []
+      - BearerAuth: []
+      x-error-codes:
+        '400':
+        - VALIDATION_ERROR
       parameters:
       - name: id
         in: path
@@ -7768,13 +7789,18 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BankAccount'
+        '400':
+          '$ref': '#/components/responses/BadRequest'
     delete:
       summary: Delete bank account
       operationId: AdminDeleteBankAccount
       tags:
       - AdminBankAccounts
       security:
-      - AdminSessionAuth: []
+      - BearerAuth: []
+      x-error-codes:
+        '400':
+        - VALIDATION_ERROR
       parameters:
       - name: id
         in: path
@@ -7784,6 +7810,8 @@ paths:
       responses:
         '204':
           description: No Content
+        '400':
+          '$ref': '#/components/responses/BadRequest'
 components:
   securitySchemes:
     BearerAuth:

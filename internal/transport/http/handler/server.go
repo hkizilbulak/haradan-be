@@ -1,14 +1,11 @@
 package handler
 
 import (
-	"net/http"
-
-	openapi_types "github.com/oapi-codegen/runtime/types"
-
 	"context"
 	"log/slog"
 
 	"github.com/gin-gonic/gin"
+	openapi_types "github.com/oapi-codegen/runtime/types"
 
 	appadminuser "github.com/hkizilbulak/haradan-be/internal/application/adminuser"
 	appadvert "github.com/hkizilbulak/haradan-be/internal/application/advert"
@@ -339,7 +336,7 @@ func (s *Server) CreateStudFarm(c *gin.Context) {
 	if s.studfarm != nil {
 		s.studfarm.CreateStudFarm(c)
 	} else {
-		c.JSON(501, gin.H{"error": "not implemented"})
+		respondNotImplemented(c)
 	}
 }
 
@@ -349,7 +346,7 @@ func (s *Server) DeleteStudFarm(c *gin.Context, studFarmId openapi_types.UUID) {
 	if s.studfarm != nil {
 		s.studfarm.DeleteStudFarm(c, studFarmId)
 	} else {
-		c.Status(http.StatusNotImplemented)
+		respondNotImplemented(c)
 	}
 }
 
@@ -357,7 +354,7 @@ func (s *Server) AddStudFarmNote(c *gin.Context, studFarmId openapi_types.UUID) 
 	if s.studfarm != nil {
 		s.studfarm.AddStudFarmNote(c, studFarmId)
 	} else {
-		c.Status(http.StatusNotImplemented)
+		respondNotImplemented(c)
 	}
 }
 
@@ -365,7 +362,7 @@ func (s *Server) ListStudFarmNotes(c *gin.Context, studFarmId openapi_types.UUID
 	if s.studfarm != nil {
 		s.studfarm.ListStudFarmNotes(c, studFarmId)
 	} else {
-		c.Status(http.StatusNotImplemented)
+		respondNotImplemented(c)
 	}
 }
 
@@ -387,16 +384,24 @@ func (s *Server) DeleteStudFarmNote(c *gin.Context, studFarmId openapi_types.UUI
 	if s.studfarm != nil {
 		s.studfarm.DeleteStudFarmNote(c, studFarmId, noteId)
 	} else {
-		c.Status(http.StatusNotImplemented)
+		respondNotImplemented(c)
 	}
 }
 
 func (s *Server) UpdateStudFarmNote(c *gin.Context, studFarmId openapi_types.UUID, noteId openapi_types.UUID) {
-	s.studfarm.UpdateStudFarmNote(c, studFarmId, noteId)
+	if s.studfarm != nil {
+		s.studfarm.UpdateStudFarmNote(c, studFarmId, noteId)
+	} else {
+		respondNotImplemented(c)
+	}
 }
 
 func (s *Server) UpdateStudFarm(c *gin.Context, id openapi_types.UUID) {
-	s.studfarm.UpdateStudFarm(c, id)
+	if s.studfarm != nil {
+		s.studfarm.UpdateStudFarm(c, id)
+	} else {
+		respondNotImplemented(c)
+	}
 }
 
 func (s *Server) WithBankAccountService(svc *appbankaccount.Service) *Server {

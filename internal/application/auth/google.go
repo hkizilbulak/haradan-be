@@ -71,6 +71,12 @@ func (s *Service) GoogleLogin(ctx context.Context, in GoogleLoginInput) (TokenRe
 	if rawToken == "" {
 		rawToken = strings.TrimSpace(in.Credential)
 	}
+	if rawToken == "" && strings.TrimSpace(in.Code) == "" {
+		return TokenResult{}, apperr.Validation("Geçersiz istek.", apperr.FieldError{Field: "idToken", Message: "Google jetonu gereklidir."})
+	}
+	if strings.TrimSpace(s.googleClientID) == "" {
+		return TokenResult{}, apperr.DependencyUnavailable("Google ile giriş yapılandırılmamış.")
+	}
 
 	var claims googleTokenClaims
 	httpClient := &http.Client{Timeout: 15 * time.Second}
@@ -97,7 +103,7 @@ func (s *Service) GoogleLogin(ctx context.Context, in GoogleLoginInput) (TokenRe
 		}
 		defer resp.Body.Close()
 
-		body, _ := io.ReadAll(resp.Body)
+		body, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
 		if resp.StatusCode != http.StatusOK {
 			return TokenResult{}, apperr.Unauthenticated(apperr.CodeUnauthenticated, "Google yetkilendirme kodu geçersiz.")
 		}
@@ -126,7 +132,7 @@ func (s *Service) GoogleLogin(ctx context.Context, in GoogleLoginInput) (TokenRe
 	}
 	defer resp.Body.Close()
 
-	body, _ := io.ReadAll(resp.Body)
+	body, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
 	if resp.StatusCode != http.StatusOK {
 		return TokenResult{}, apperr.Unauthenticated(apperr.CodeUnauthenticated, "Google oturumu doğrulanamadı.")
 	}
@@ -139,7 +145,7 @@ func (s *Service) GoogleLogin(ctx context.Context, in GoogleLoginInput) (TokenRe
 		return TokenResult{}, apperr.Unauthenticated(apperr.CodeUnauthenticated, "Google hesabı doğrulanamadı.")
 	}
 
-	if s.googleClientID != "" && claims.Audience != s.googleClientID {
+	if claims.Audience != s.googleClientID {
 		return TokenResult{}, apperr.Unauthenticated(apperr.CodeUnauthenticated, "Google istemci kimliği eşleşmedi.")
 	}
 

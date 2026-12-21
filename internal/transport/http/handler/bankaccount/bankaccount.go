@@ -5,9 +5,12 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/hkizilbulak/haradan-be/internal/application/authz"
 	"github.com/hkizilbulak/haradan-be/internal/application/bankaccount"
+	"github.com/hkizilbulak/haradan-be/internal/domain/apperr"
 	"github.com/hkizilbulak/haradan-be/internal/domain/bank_account"
 	"github.com/hkizilbulak/haradan-be/internal/transport/http/generated"
+	"github.com/hkizilbulak/haradan-be/internal/transport/http/middleware/authctx"
 )
 
 type Handler struct {
@@ -38,7 +41,23 @@ func (h *Handler) GetActiveBankAccounts(c *gin.Context) {
 	c.JSON(http.StatusOK, res)
 }
 
+func (h *Handler) requireAdminBO(c *gin.Context) bool {
+	principal, ok := authctx.PrincipalFromContext(c.Request.Context())
+	if !ok {
+		h.respondError(c, h.logger, apperr.Unauthenticated(apperr.CodeUnauthenticated, "Kimlik doğrulama gerekli."))
+		return false
+	}
+	if err := authz.RequireAdminBO(principal); err != nil {
+		h.respondError(c, h.logger, err)
+		return false
+	}
+	return true
+}
+
 func (h *Handler) AdminGetBankAccounts(c *gin.Context) {
+	if !h.requireAdminBO(c) {
+		return
+	}
 	accounts, err := h.service.GetAllBankAccounts(c.Request.Context())
 	if err != nil {
 		h.respondError(c, h.logger, err)
@@ -53,9 +72,12 @@ func (h *Handler) AdminGetBankAccounts(c *gin.Context) {
 }
 
 func (h *Handler) AdminCreateBankAccount(c *gin.Context) {
+	if !h.requireAdminBO(c) {
+		return
+	}
 	var req generated.BankAccountCreateRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		h.respondError(c, h.logger, apperr.Validation("Geçersiz istek gövdesi."))
 		return
 	}
 
@@ -89,9 +111,12 @@ func (h *Handler) AdminCreateBankAccount(c *gin.Context) {
 }
 
 func (h *Handler) AdminUpdateBankAccount(c *gin.Context, id int) {
+	if !h.requireAdminBO(c) {
+		return
+	}
 	var req generated.BankAccountUpdateRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		h.respondError(c, h.logger, apperr.Validation("Geçersiz istek gövdesi."))
 		return
 	}
 
@@ -129,6 +154,9 @@ func (h *Handler) AdminUpdateBankAccount(c *gin.Context, id int) {
 }
 
 func (h *Handler) AdminDeleteBankAccount(c *gin.Context, id int) {
+	if !h.requireAdminBO(c) {
+		return
+	}
 	err := h.service.DeleteBankAccount(c.Request.Context(), id)
 	if err != nil {
 		h.respondError(c, h.logger, err)

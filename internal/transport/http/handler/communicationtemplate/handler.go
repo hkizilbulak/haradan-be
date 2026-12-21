@@ -8,8 +8,11 @@ import (
 	"github.com/google/uuid"
 	openapi_types "github.com/oapi-codegen/runtime/types"
 
+	"github.com/hkizilbulak/haradan-be/internal/application/authz"
+	"github.com/hkizilbulak/haradan-be/internal/domain/apperr"
 	domain "github.com/hkizilbulak/haradan-be/internal/domain/communication_template"
 	"github.com/hkizilbulak/haradan-be/internal/transport/http/generated"
+	"github.com/hkizilbulak/haradan-be/internal/transport/http/middleware/authctx"
 )
 
 type RespondErrorFunc func(c *gin.Context, logger *slog.Logger, err error)
@@ -28,7 +31,23 @@ func NewHandler(repo domain.Repository, logger *slog.Logger, respondError Respon
 	}
 }
 
+func (h *Handler) requireAdminOrCallCenterBO(c *gin.Context) bool {
+	principal, ok := authctx.PrincipalFromContext(c.Request.Context())
+	if !ok {
+		h.respondError(c, h.logger, apperr.Unauthenticated(apperr.CodeUnauthenticated, "Kimlik doğrulama gerekli."))
+		return false
+	}
+	if err := authz.RequireAdminOrCallCenterBO(principal); err != nil {
+		h.respondError(c, h.logger, err)
+		return false
+	}
+	return true
+}
+
 func (h *Handler) ListCommunicationTemplates(c *gin.Context) {
+	if !h.requireAdminOrCallCenterBO(c) {
+		return
+	}
 	templates, err := h.repo.GetAll(c.Request.Context())
 	if err != nil {
 		h.respondError(c, h.logger, err)
@@ -53,9 +72,12 @@ func (h *Handler) ListCommunicationTemplates(c *gin.Context) {
 }
 
 func (h *Handler) CreateCommunicationTemplate(c *gin.Context) {
+	if !h.requireAdminOrCallCenterBO(c) {
+		return
+	}
 	var req generated.CommunicationTemplateInput
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid request body"})
+		h.respondError(c, h.logger, apperr.Validation("Geçersiz istek gövdesi."))
 		return
 	}
 
@@ -87,9 +109,12 @@ func (h *Handler) CreateCommunicationTemplate(c *gin.Context) {
 }
 
 func (h *Handler) UpdateCommunicationTemplate(c *gin.Context, id openapi_types.UUID) {
+	if !h.requireAdminOrCallCenterBO(c) {
+		return
+	}
 	var req generated.CommunicationTemplateInput
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid request body"})
+		h.respondError(c, h.logger, apperr.Validation("Geçersiz istek gövdesi."))
 		return
 	}
 
@@ -121,6 +146,9 @@ func (h *Handler) UpdateCommunicationTemplate(c *gin.Context, id openapi_types.U
 }
 
 func (h *Handler) DeleteCommunicationTemplate(c *gin.Context, id openapi_types.UUID) {
+	if !h.requireAdminOrCallCenterBO(c) {
+		return
+	}
 	err := h.repo.Delete(c.Request.Context(), id.String())
 	if err != nil {
 		h.respondError(c, h.logger, err)

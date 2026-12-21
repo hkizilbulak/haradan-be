@@ -330,7 +330,7 @@ INSERT INTO hrd_tjk_sync_runs (
 	if req.Definition.JobType == domainjobdef.JobTypeMediaReconcile {
 		maxAttempts = 10
 	}
-	_, err := r.db.Exec(ctx, `
+	tag, err := r.db.Exec(ctx, `
 INSERT INTO hrd_background_jobs (
   id, job_type, status, payload, tjk_sync_run_id, deduplication_key,
   attempt_count, max_attempts, available_at, leased_until, lease_owner, last_error,
@@ -341,27 +341,27 @@ INSERT INTO hrd_background_jobs (
   0,$6,$7,NULL,NULL,NULL,
   NULL,1,$8,$8,NULL,
   $9,$10,$11,$12,NULL
-)`,
+) ON CONFLICT (deduplication_key) WHERE status IN ('QUEUED', 'LEASED', 'SUCCEEDED') DO NOTHING`,
 		jobID, queueType, payload, tjkArg, dedup,
 		maxAttempts, req.AvailableAt, req.Now,
 		string(req.ExecutionType), req.TriggeredByUserID, req.ReferenceDate, defID,
 	)
 	if err != nil {
-		if isUniqueViolation(err) {
-			existing, findErr := r.findJobIDByDedup(ctx, dedup)
-			if findErr == nil {
-				return appjobadmin.EnqueueResult{BackgroundJobID: existing, AlreadyExists: true}, nil
-			}
-			return appjobadmin.EnqueueResult{AlreadyExists: true}, nil
-		}
 		return appjobadmin.EnqueueResult{}, apperr.Internal(fmt.Errorf("enqueue job definition run: %w", pg.SanitizeErr(err)))
+	}
+	if tag.RowsAffected() == 0 {
+		existing, findErr := r.findJobIDByDedup(ctx, dedup)
+		if findErr == nil {
+			return appjobadmin.EnqueueResult{BackgroundJobID: existing, AlreadyExists: true}, nil
+		}
+		return appjobadmin.EnqueueResult{AlreadyExists: true}, nil
 	}
 	return appjobadmin.EnqueueResult{BackgroundJobID: jobID, TJKSyncRunID: tjkRunID}, nil
 }
 
 func (r *Repository) findJobIDByDedup(ctx context.Context, key string) (uuid.UUID, error) {
 	var id uuid.UUID
-	err := r.db.QueryRow(ctx, `SELECT id FROM hrd_background_jobs WHERE deduplication_key = $1`, key).Scan(&id)
+	err := r.db.QueryRow(ctx, `SELECT id FROM hrd_background_jobs WHERE deduplication_key = $1 ORDER BY created_at DESC LIMIT 1`, key).Scan(&id)
 	return id, err
 }
 
@@ -423,14 +423,9 @@ UPDATE hrd_tjk_sync_runs SET
   completed_at = COALESCE(completed_at, $2),
   version = version + 1,
   updated_at = $2
-WHERE (
-  id IN (
-    SELECT tjk_sync_run_id FROM hrd_background_jobs
-    WHERE job_definition_id = $1 AND tjk_sync_run_id IS NOT NULL
-  )
-  OR id IN (
-    SELECT id FROM hrd_tjk_sync_runs WHERE status IN ('QUEUED', 'RUNNING')
-  )
+WHERE id IN (
+  SELECT tjk_sync_run_id FROM hrd_background_jobs
+  WHERE job_definition_id = $1 AND tjk_sync_run_id IS NOT NULL
 ) AND status IN ('QUEUED', 'RUNNING')`, jobID, now)
 	if err != nil {
 		return apperr.Internal(fmt.Errorf("cancel linked tjk runs: %w", pg.SanitizeErr(err)))

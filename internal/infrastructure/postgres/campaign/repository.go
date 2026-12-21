@@ -294,6 +294,10 @@ func (r *Repository) Delete(ctx context.Context, id uuid.UUID) error {
 	}
 	defer func() { _ = tx.Rollback(ctx) }()
 
+	if _, err := tx.Exec(ctx, `DELETE FROM hrd_user_notification_states WHERE notification_id IN (SELECT id FROM hrd_notifications WHERE campaign_id = $1)`, id); err != nil {
+		return apperr.Internal(fmt.Errorf("delete campaign notification states: %w", pg.SanitizeErr(err)))
+	}
+
 	if _, err := tx.Exec(ctx, `DELETE FROM hrd_notifications WHERE campaign_id = $1`, id); err != nil {
 		return apperr.Internal(fmt.Errorf("delete campaign notifications: %w", pg.SanitizeErr(err)))
 	}

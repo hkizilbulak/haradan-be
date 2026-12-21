@@ -205,7 +205,7 @@ func (h *Handler) ResolveTJK(c *gin.Context) {
 	if atID != "" {
 		c.JSON(http.StatusOK, gin.H{
 			"atId": atID,
-			"url":  "https://www.tjk.org/TR/YarisSever/Query/ConnectedPage/AtKosuBilgileri?1=1&QueryParameter_AtId=" + atID,
+			"url":  "https://www.tjk.org/TR/YarisSever/Query/ConnectedPage/AtKosuBilgileri?1=1&QueryParameter_AtId=" + url.QueryEscape(atID),
 		})
 		return
 	}

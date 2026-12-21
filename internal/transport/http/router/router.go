@@ -48,7 +48,9 @@ func New(server generated.ServerInterface, logger *slog.Logger, opts ...Options)
 				len(authn.TJKAdminProtectedRoutes)+len(authn.CatalogAdminProtectedRoutes)+
 				len(authn.MediaAdminProtectedRoutes)+len(authn.AdvertCommentProtectedRoutes)+
 				len(authn.StudFarmAdminProtectedRoutes)+len(authn.AdminCommentProtectedRoutes)+
-				len(authn.CouponAdminProtectedRoutes)+len(authn.CommunicationTemplateProtectedRoutes))
+				len(authn.CouponAdminProtectedRoutes)+len(authn.CommunicationTemplateProtectedRoutes)+
+				len(authn.BankAccountAdminProtectedRoutes)+len(authn.CatalogDynamicAdminProtectedRoutes)+
+				len(authn.AIProtectedRoutes))
 		protected = append(protected, authn.AccountSessionProtectedRoutes...)
 		protected = append(protected, authn.AdvertOwnerProtectedRoutes...)
 		protected = append(protected, authn.MediaProtectedRoutes...)
@@ -67,6 +69,9 @@ func New(server generated.ServerInterface, logger *slog.Logger, opts ...Options)
 		protected = append(protected, authn.AdminCommentProtectedRoutes...)
 		protected = append(protected, authn.CouponAdminProtectedRoutes...)
 		protected = append(protected, authn.CommunicationTemplateProtectedRoutes...)
+		protected = append(protected, authn.BankAccountAdminProtectedRoutes...)
+		protected = append(protected, authn.CatalogDynamicAdminProtectedRoutes...)
+		protected = append(protected, authn.AIProtectedRoutes...)
 		r.Use(authn.Selective(opt.AuthService, logger, protected))
 		r.Use(authn.OptionalSelective(opt.AuthService, logger, authn.PublicFavoriteEnrichmentRoutes))
 	}
@@ -181,13 +186,22 @@ func CountOpenAPIRoutes(engine *gin.Engine) int {
 		if route.Path == "" ||
 			strings.HasPrefix(route.Path, APIBasePath+"/v1/catalog/dynamic") ||
 			strings.HasPrefix(route.Path, APIBasePath+"/v1/coupons") ||
+			strings.HasPrefix(route.Path, APIBasePath+"/v1/admin/coupons") ||
+			strings.HasPrefix(route.Path, APIBasePath+"/v1/admin/comments") ||
 			strings.HasPrefix(route.Path, APIBasePath+"/v1/paytr") ||
+			strings.HasPrefix(route.Path, APIBasePath+"/v1/ai/") ||
+			strings.HasPrefix(route.Path, APIBasePath+"/v1/me/adverts/:advertId/paytr/") ||
 			route.Path == APIBasePath+"/payments/paymentNotify" ||
 			route.Path == APIBasePath+"/payment/paymentNotify" ||
 			strings.HasPrefix(route.Path, APIBasePath+"/v1/tjk") ||
+			(route.Method == http.MethodPut && route.Path == APIBasePath+"/v1/media/assets/:assetId/content") ||
+			(route.Method == http.MethodGet && route.Path == APIBasePath+"/v1/adverts/:advertId/urgent") ||
+			(route.Method == http.MethodGet && route.Path == APIBasePath+"/v1/adverts/bundle/:bundleId") ||
 			(route.Method == http.MethodPost && route.Path == APIBasePath+"/v1/me/adverts/:advertId/publish") ||
 			(route.Method == http.MethodPatch && route.Path == APIBasePath+"/v1/admin/adverts/:advertId") ||
-			(route.Method == http.MethodGet && route.Path == APIBasePath+"/v1/admin/adverts/bundle/:bundleId") {
+			(route.Method == http.MethodGet && route.Path == APIBasePath+"/v1/admin/adverts/bundle/:bundleId") ||
+			(route.Method == http.MethodDelete && route.Path == APIBasePath+"/v1/admin/campaigns/:campaignId") ||
+			(route.Method == http.MethodGet && route.Path == APIBasePath+"/v1/campaigns") {
 			continue
 		}
 		count++

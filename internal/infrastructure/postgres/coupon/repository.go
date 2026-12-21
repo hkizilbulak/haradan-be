@@ -120,6 +120,9 @@ func (r *Repository) ListCoupons(ctx context.Context, search *string, isActive *
 		}
 		out = append(out, c)
 	}
+	if err := rows.Err(); err != nil {
+		return nil, 0, apperr.Internal(fmt.Errorf("iterate coupons: %w", err))
+	}
 	return out, total, nil
 }
 
@@ -170,12 +173,23 @@ func (r *Repository) RecordUsage(ctx context.Context, usage domain.CouponUsage, 
 	}
 	defer func() { _ = tx.Rollback(ctx) }()
 
-	tag, err := tx.Exec(ctx, `UPDATE hrd_coupons SET uses_count=uses_count+1, version=version+1, updated_at=$2 WHERE id=$1 AND is_active=true AND (max_uses IS NULL OR uses_count < max_uses)`, usage.CouponID, now)
+	var maxUsesPerUser *int
+	err = tx.QueryRow(ctx, `UPDATE hrd_coupons SET uses_count=uses_count+1, version=version+1, updated_at=$2 WHERE id=$1 AND is_active=true AND (max_uses IS NULL OR uses_count < max_uses) RETURNING max_uses_per_user`, usage.CouponID, now).Scan(&maxUsesPerUser)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return apperr.Conflict("Kupon kullanım limiti dolmuş veya pasife alınmış.")
+	}
 	if err != nil {
 		return apperr.Internal(fmt.Errorf("increment coupon uses: %w", err))
 	}
-	if tag.RowsAffected() != 1 {
-		return apperr.Conflict("Kupon kullanım limiti dolmuş veya pasife alınmış.")
+
+	if maxUsesPerUser != nil {
+		var userUses int
+		if err := tx.QueryRow(ctx, `SELECT COUNT(*) FROM hrd_coupon_usages WHERE coupon_id=$1 AND user_id=$2`, usage.CouponID, usage.UserID).Scan(&userUses); err != nil {
+			return apperr.Internal(fmt.Errorf("check user coupon usage: %w", err))
+		}
+		if userUses >= *maxUsesPerUser {
+			return apperr.Conflict("Bu kuponu kullanım limitinize ulaştınız.")
+		}
 	}
 
 	_, err = tx.Exec(ctx, `INSERT INTO hrd_coupon_usages (id, coupon_id, user_id, advert_id, discount_amount_minor, used_at, created_at) VALUES ($1,$2,$3,$4,$5,$6,$7)`,

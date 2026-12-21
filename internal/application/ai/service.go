@@ -115,8 +115,8 @@ func (s *Service) GenerateAdvert(ctx context.Context, req GenerateAdvertRequest)
 		return GenerateAdvertResponse{}, apperr.Internal(fmt.Errorf("Failed to marshal AI request: %w", err))
 	}
 
-	// Construct native Gemini URL
-	apiURL := fmt.Sprintf("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s", s.model, s.apiKey)
+	// Construct native Gemini URL and pass API key via header to avoid leaking it in URLs/error logs.
+	apiURL := fmt.Sprintf("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent", s.model)
 
 	httpReq, err := http.NewRequestWithContext(ctx, "POST", apiURL, bytes.NewReader(body))
 	if err != nil {
@@ -124,26 +124,23 @@ func (s *Service) GenerateAdvert(ctx context.Context, req GenerateAdvertRequest)
 	}
 
 	httpReq.Header.Set("Content-Type", "application/json")
+	httpReq.Header.Set("x-goog-api-key", s.apiKey)
 
 	httpResp, err := s.httpClient.Do(httpReq)
 	if err != nil {
-		fmt.Printf("Gemini API Network Error: %v\n", err)
 		// Return empty on failure for graceful degradation
 		return GenerateAdvertResponse{}, nil
 	}
 	defer httpResp.Body.Close()
 
 	if httpResp.StatusCode != http.StatusOK {
-		// Log the error body to understand why it failed
-		bodyBytes, _ := io.ReadAll(httpResp.Body)
-		fmt.Printf("Gemini API Error (Status %d): %s\n", httpResp.StatusCode, string(bodyBytes))
+		_, _ = io.Copy(io.Discard, io.LimitReader(httpResp.Body, 4096))
 		// Return empty on failure for graceful degradation
 		return GenerateAdvertResponse{}, nil
 	}
 
 	var aiResp geminiResponse
 	if err := json.NewDecoder(httpResp.Body).Decode(&aiResp); err != nil {
-		fmt.Printf("Gemini API Decode Error: %v\n", err)
 		return GenerateAdvertResponse{}, nil
 	}
 

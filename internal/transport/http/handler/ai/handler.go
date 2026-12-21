@@ -7,6 +7,8 @@ import (
 	"github.com/gin-gonic/gin"
 
 	appai "github.com/hkizilbulak/haradan-be/internal/application/ai"
+	"github.com/hkizilbulak/haradan-be/internal/domain/apperr"
+	"github.com/hkizilbulak/haradan-be/internal/transport/http/middleware/authctx"
 )
 
 type Handler struct {
@@ -24,9 +26,14 @@ func NewHandler(svc *appai.Service, logger *slog.Logger, errFn func(*gin.Context
 }
 
 func (h *Handler) GenerateAdvert(c *gin.Context) {
+	if _, ok := authctx.PrincipalFromContext(c.Request.Context()); !ok {
+		h.errFn(c, h.logger, apperr.Unauthenticated(apperr.CodeUnauthenticated, "Kimlik doğrulama gerekli."))
+		return
+	}
+
 	var req appai.GenerateAdvertRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid request payload"})
+		h.errFn(c, h.logger, apperr.Validation("Geçersiz istek gövdesi."))
 		return
 	}
 

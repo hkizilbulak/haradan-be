@@ -10,6 +10,7 @@ import (
 
 	"github.com/hkizilbulak/haradan-be/internal/application/authz"
 	appcomment "github.com/hkizilbulak/haradan-be/internal/application/comment"
+	"github.com/hkizilbulak/haradan-be/internal/domain/apperr"
 	domaincomment "github.com/hkizilbulak/haradan-be/internal/domain/comment"
 	"github.com/hkizilbulak/haradan-be/internal/transport/http/middleware/authctx"
 )
@@ -157,6 +158,7 @@ func (h *CommentHandler) Delete(c *gin.Context) {
 func (h *CommentHandler) requireAdminOrCallCenterBO(c *gin.Context) bool {
 	principal, ok := authctx.PrincipalFromContext(c.Request.Context())
 	if !ok {
+		h.respond(c, h.logger, apperr.Unauthenticated(apperr.CodeUnauthenticated, "Kimlik doğrulama gerekli."))
 		return false
 	}
 	if err := authz.RequireAdminOrCallCenterBO(principal); err != nil {

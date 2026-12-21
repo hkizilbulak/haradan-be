@@ -38,29 +38,31 @@ if [ -z "${GOMEMLIMIT:-}" ]; then
     fi
 fi
 
-echo "Starting Haradan Worker..."
-GOMEMLIMIT="$WORKER_MEMLIMIT" ./worker &
-WORKER_PID=$!
-
 echo "Starting Haradan API..."
 GOMEMLIMIT="$API_MEMLIMIT" ./api &
 API_PID=$!
 
+echo "Starting Haradan Worker..."
+GOMEMLIMIT="$WORKER_MEMLIMIT" ./worker &
+WORKER_PID=$!
+
 cleanup() {
+    exit_code="${1:-0}"
     echo "Shutting down Haradan services..."
     kill -TERM "$WORKER_PID" 2>/dev/null || true
     kill -TERM "$API_PID" 2>/dev/null || true
     wait "$WORKER_PID" 2>/dev/null || true
     wait "$API_PID" 2>/dev/null || true
-    exit 0
+    exit "$exit_code"
 }
 
-trap cleanup SIGTERM SIGINT SIGHUP
+trap 'cleanup 0' SIGTERM SIGINT SIGHUP
 
-# Wait while both processes are alive; if either exits, shut down
+# Wait while both processes are alive; if either exits unexpectedly, exit non-zero
 while kill -0 "$API_PID" 2>/dev/null && kill -0 "$WORKER_PID" 2>/dev/null; do
     sleep 2 &
     wait $! 2>/dev/null || true
 done
 
-cleanup
+echo "One of the Haradan services exited unexpectedly; stopping remaining process..."
+cleanup 1

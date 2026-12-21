@@ -169,7 +169,7 @@ func (r *Repository) ListCommentsByAdvert(ctx context.Context, advertID int64, l
 	}
 
 	const selectQuery = `
-		SELECT c.id, c.advert_id, c.user_id, c.content, c.rating, c.status, c.created_at, c.updated_at, c.deleted_at,
+		SELECT c.id, c.advert_id, c.user_id, COALESCE(c.content, ''), c.rating, c.status, c.created_at, c.updated_at, c.deleted_at,
 		       COALESCE(u.first_name, ''), COALESCE(u.last_name, ''), COALESCE(u.email, '')
 		FROM hrd_advert_comments c
 		LEFT JOIN hrd_users u ON u.id = c.user_id
@@ -235,7 +235,7 @@ func (r *Repository) AdminListComments(ctx context.Context, statuses []domaincom
 		WHERE c.deleted_at IS NULL
 	`
 	selectQuery := `
-		SELECT c.id, c.advert_id, c.user_id, c.content, c.rating, c.status, c.created_at, c.updated_at, c.deleted_at,
+		SELECT c.id, c.advert_id, c.user_id, COALESCE(c.content, ''), c.rating, c.status, c.created_at, c.updated_at, c.deleted_at,
 		       COALESCE(u.first_name, ''), COALESCE(u.last_name, ''), COALESCE(u.email, ''), COALESCE(a.title, '')
 		FROM hrd_advert_comments c
 		LEFT JOIN hrd_users u ON u.id = c.user_id

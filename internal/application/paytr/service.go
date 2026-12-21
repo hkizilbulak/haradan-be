@@ -238,17 +238,6 @@ func (s *Service) StartCheckout(ctx context.Context, in CheckoutInput) (Checkout
 
 	if amount <= 0 {
 		// Coupon covered 100% of the cost. Assign package and submit advert directly.
-		if appliedCoupon != nil && s.coupons != nil {
-			_ = s.coupons.RecordUsage(ctx, domaincoupon.CouponUsage{
-				ID:                  uuid.New(),
-				CouponID:            appliedCoupon.ID,
-				UserID:              in.OwnerUserID,
-				AdvertID:            &in.AdvertID,
-				DiscountAmountMinor: *pkg.DisplayPriceAmountMinor,
-				UsedAt:              now,
-				CreatedAt:           now,
-			})
-		}
 		_, err = s.packaging.AssignAdvertPackage(ctx, apppackaging.AssignAdvertPackageInput{
 			AdvertID:    in.AdvertID,
 			PackageCode: in.PackageCode,
@@ -258,10 +247,36 @@ func (s *Service) StartCheckout(ctx context.Context, in CheckoutInput) (Checkout
 		if err != nil {
 			return CheckoutResult{}, err
 		}
-		_, err = s.submitter.SubmitAdvertForReview(ctx, in.OwnerUserID, in.AdvertID, advert.Version+1)
+
+		freshAdvert, err := s.adverts.FindByID(ctx, in.AdvertID)
 		if err != nil {
 			return CheckoutResult{}, err
 		}
+		switch freshAdvert.Status {
+		case domainadvert.StatusDraft:
+			if _, err := s.submitter.SubmitAdvertForReview(ctx, in.OwnerUserID, in.AdvertID, freshAdvert.Version); err != nil {
+				return CheckoutResult{}, err
+			}
+		case domainadvert.StatusChangesRequested:
+			if _, err := s.submitter.ResubmitAdvertForReview(ctx, in.OwnerUserID, in.AdvertID, freshAdvert.Version); err != nil {
+				return CheckoutResult{}, err
+			}
+		}
+
+		if appliedCoupon != nil && s.coupons != nil {
+			if err := s.coupons.RecordUsage(ctx, domaincoupon.CouponUsage{
+				ID:                  uuid.New(),
+				CouponID:            appliedCoupon.ID,
+				UserID:              in.OwnerUserID,
+				AdvertID:            &in.AdvertID,
+				DiscountAmountMinor: *pkg.DisplayPriceAmountMinor,
+				UsedAt:              now,
+				CreatedAt:           now,
+			}); err != nil {
+				return CheckoutResult{}, err
+			}
+		}
+
 		return CheckoutResult{
 			ChargeID:     uuid.Nil,
 			MerchantOID:  merchantOID,

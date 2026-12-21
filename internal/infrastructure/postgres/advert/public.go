@@ -392,6 +392,9 @@ WHERE am.advert_id = $1 ORDER BY am.display_order, am.asset_id`, advertID)
 		}
 		out = append(out, m)
 	}
+	if err := rows.Err(); err != nil {
+		return nil, apperr.Internal(fmt.Errorf("iterate public media: %w", pg.SanitizeErr(err)))
+	}
 	return out, nil
 }
 

@@ -52,9 +52,9 @@ INSERT INTO hrd_background_jobs (
 	return nil
 }
 
-// FindJobByDedupKey returns the job carrying a deduplication key.
+// FindJobByDedupKey returns the latest job carrying a deduplication key.
 func (r *Repository) FindJobByDedupKey(ctx context.Context, key string) (domainmedia.BackgroundJob, error) {
-	const q = `SELECT ` + jobColumns + ` FROM hrd_background_jobs WHERE deduplication_key = $1`
+	const q = `SELECT ` + jobColumns + ` FROM hrd_background_jobs WHERE deduplication_key = $1 ORDER BY created_at DESC LIMIT 1`
 
 	job, err := scanJob(r.db.QueryRow(ctx, q, key))
 	if errors.Is(err, pgx.ErrNoRows) {

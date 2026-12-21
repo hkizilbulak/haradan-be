@@ -950,6 +950,7 @@ func (s *Service) Refresh(ctx context.Context, in RefreshInput) (TokenResult, er
 	now := s.clock.Now()
 
 	var result TokenResult
+	var authErr error
 	err := s.withTx(ctx, func(ctx context.Context, users UserRepository, sessions SessionRepository) error {
 		sess, err := sessions.FindSessionByRefreshHashForUpdate(ctx, hash)
 		if err != nil {
@@ -978,11 +979,13 @@ func (s *Service) Refresh(ctx context.Context, in RefreshInput) (TokenResult, er
 			}); err != nil {
 				return err
 			}
-			return apperr.Unauthenticated(apperr.CodeRefreshReplayDetected, "Yenileme jetonu yeniden kullanıldı.")
+			authErr = apperr.Unauthenticated(apperr.CodeRefreshReplayDetected, "Yenileme jetonu yeniden kullanıldı.")
+			return nil
 		}
 		if sess.IsExpired(now) {
 			_ = sessions.RevokeSession(ctx, sess.ID, now, "EXPIRED", nil)
-			return apperr.Unauthenticated(apperr.CodeTokenInvalid, "Oturum yenilenemedi.")
+			authErr = apperr.Unauthenticated(apperr.CodeTokenInvalid, "Oturum yenilenemedi.")
+			return nil
 		}
 
 		user, err := users.FindByID(ctx, sess.UserID)
@@ -991,7 +994,8 @@ func (s *Service) Refresh(ctx context.Context, in RefreshInput) (TokenResult, er
 		}
 		if !user.IsActive() {
 			_ = sessions.RevokeFamily(ctx, sess.FamilyID, now, "ACCOUNT_INACTIVE")
-			return apperr.Forbidden(apperr.CodeAccountInactive, "Hesap aktif değil.")
+			authErr = apperr.Forbidden(apperr.CodeAccountInactive, "Hesap aktif değil.")
+			return nil
 		}
 
 		refreshPlain, refreshHash, err := token.NewRefreshToken()
@@ -1046,6 +1050,9 @@ func (s *Service) Refresh(ctx context.Context, in RefreshInput) (TokenResult, er
 	})
 	if err != nil {
 		return TokenResult{}, err
+	}
+	if authErr != nil {
+		return TokenResult{}, authErr
 	}
 	return result, nil
 }

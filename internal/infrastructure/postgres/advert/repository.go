@@ -647,8 +647,15 @@ func (r *Repository) HardDelete(ctx context.Context, advertID int64) error {
 		"DELETE FROM hrd_favorites WHERE advert_id = $1",
 		"DELETE FROM hrd_advert_media WHERE advert_id = $1",
 		"DELETE FROM hrd_advert_feature_activations WHERE advert_id = $1",
+		`DELETE FROM hrd_user_notification_states WHERE notification_id IN (
+			SELECT id FROM hrd_notifications
+			WHERE advert_id = $1
+			   OR package_assignment_id IN (SELECT id FROM hrd_advert_package_assignments WHERE advert_id = $1)
+		)`,
+		`DELETE FROM hrd_notifications
+		 WHERE advert_id = $1
+		    OR package_assignment_id IN (SELECT id FROM hrd_advert_package_assignments WHERE advert_id = $1)`,
 		"DELETE FROM hrd_advert_package_assignments WHERE advert_id = $1",
-		"DELETE FROM hrd_notifications WHERE advert_id = $1",
 		"DELETE FROM hrd_coupon_usages WHERE advert_id = $1",
 		"DELETE FROM hrd_advert_comments WHERE advert_id = $1",
 		"DELETE FROM hrd_advert_views WHERE advert_id = $1",

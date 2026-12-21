@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"os"
 	"os/signal"
+	"sync"
 	"syscall"
 	"time"
 
@@ -205,6 +206,7 @@ func run() error {
 	runCtx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 	go defScheduler.Run(runCtx)
+	var bgWG sync.WaitGroup
 	if cfg.TJKEnabled {
 		log.Info("initializing TJK worker", "baseURL", cfg.TJKBaseURL)
 		client, err := tjkclient.NewClient(tjkclient.Config{BaseURL: cfg.TJKBaseURL, HTTPTimeout: cfg.TJKHTTPTimeout, MaxBodyBytes: cfg.TJKMaxBodyBytes})
@@ -216,7 +218,11 @@ func run() error {
 			return fmt.Errorf("TJK worker: %w", err)
 		}
 		log.Info("starting TJK worker loop", "workerId", workerID)
-		go runTJKWorker(runCtx, tjkWorker, cfg.WorkerLeaseDuration, cfg.WorkerPollInterval, cfg.TJKPageTimeout, log)
+		bgWG.Add(1)
+		go func() {
+			defer bgWG.Done()
+			runTJKWorker(runCtx, tjkWorker, cfg.WorkerLeaseDuration, cfg.WorkerPollInterval, cfg.TJKPageTimeout, log)
+		}()
 	} else {
 		log.Warn("TJK worker is disabled (TJK_ENABLED is false)", "workerId", workerID)
 	}
@@ -224,16 +230,26 @@ func run() error {
 	// Auto-archive: sold adverts older than 24 h are moved to ARCHIVED.
 	advertSvc, advertSvcErr := appadvert.NewPostgresAutoArchiveService(db.Pool())
 	if advertSvcErr == nil {
-		log.Info("starting auto-archive worker loop", "workerId", workerID)
-		go runAutoArchive(runCtx, advertSvc, cfg.WorkerPollInterval, log)
+		autoArchiveInterval := max(cfg.WorkerPollInterval, time.Minute)
+		log.Info("starting auto-archive worker loop", "workerId", workerID, "interval", autoArchiveInterval.String())
+		bgWG.Add(1)
+		go func() {
+			defer bgWG.Done()
+			runAutoArchive(runCtx, advertSvc, autoArchiveInterval, log)
+		}()
 	} else {
 		log.Warn("auto-archive worker skipped", "err", advertSvcErr)
 	}
 
 	if err := runner.Run(runCtx); err != nil {
+		stop()
+		defScheduler.Wait()
+		bgWG.Wait()
 		return fmt.Errorf("runner: %w", err)
 	}
+	stop()
 	defScheduler.Wait()
+	bgWG.Wait()
 	log.Info("worker stopped", "workerId", workerID)
 	return nil
 }

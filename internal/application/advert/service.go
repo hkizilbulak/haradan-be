@@ -451,8 +451,7 @@ func (s *Service) UpdateAdvertDraftDetails(
 			}
 		}
 
-		fmt.Printf("PRICE DROPPED EVALUATION: currentStatus=%s, patchPriceSet=%v, patchPrice=%v, currentPrice=%v, priceDropped=%v\n", current.Status, patch.PriceSet, patch.Price, current.Price, priceDropped)
-		if priceDropped {
+		if priceDropped && s.notifications != nil {
 			if emitErr := s.notifications.OnAdvertPriceDropped(ctx, tx, advertID, oldPrice, newPrice); emitErr != nil {
 				return emitErr
 			}

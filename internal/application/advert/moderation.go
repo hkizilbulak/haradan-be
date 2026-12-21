@@ -136,6 +136,9 @@ func (s *Service) UpdateAdvertAdmin(
 		if current.IsDeleted() {
 			return apperr.InvalidState(deletedAdvertMessage)
 		}
+		if in.ExpectedVersion != nil && *in.ExpectedVersion != current.Version {
+			return apperr.StaleVersion(staleVersionMessage)
+		}
 		expectedVer := current.Version
 
 		patch := domainadvert.DetailsPatch{}
@@ -291,7 +294,7 @@ func (s *Service) ApproveAdvert(
 		if err != nil {
 			return err
 		}
-		return repo.InsertHistory(ctx, domainadvert.StatusHistory{
+		if err := repo.InsertHistory(ctx, domainadvert.StatusHistory{
 			ID:          uuid.New(),
 			AdvertID:    advertID,
 			FromStatus:  &fromStatus,
@@ -300,7 +303,13 @@ func (s *Service) ApproveAdvert(
 			IsSystem:    false,
 			Reason:      nil,
 			CreatedAt:   now,
-		})
+		}); err != nil {
+			return err
+		}
+		if s.notifications != nil {
+			return s.notifications.OnAdvertPublished(ctx, tx, advertID)
+		}
+		return nil
 	})
 	if err != nil {
 		return domainadvert.ModerationDetailView{}, err

@@ -83,10 +83,10 @@ func (s postgresPackageSnapshots) GetPackageByID(ctx context.Context, id uuid.UU
 		out  domainpackaging.Package
 		code string
 	)
-	err := s.q().QueryRow(ctx, `SELECT id, code, display_name, description, badge_text, benefits, display_price_amount_minor, currency_code, default_duration_days, allows_urgent, showcase_eligible, search_priority, is_active, sort_order, version, created_at, updated_at FROM hrd_packages WHERE id = $1`, id).Scan(
+	err := s.q().QueryRow(ctx, `SELECT id, code, display_name, description, badge_text, benefits, display_price_amount_minor, currency_code, default_duration_days, allows_urgent, showcase_eligible, broadcast_on_publish, search_priority, is_active, sort_order, version, created_at, updated_at FROM hrd_packages WHERE id = $1`, id).Scan(
 		&out.ID, &code, &out.DisplayName, &out.Description, &out.BadgeText, &out.BenefitsJSON,
 		&out.DisplayPriceAmountMinor, &out.CurrencyCode, &out.DefaultDurationDays, &out.AllowsUrgent,
-		&out.ShowcaseEligible, &out.SearchPriority, &out.IsActive, &out.SortOrder, &out.Version, &out.CreatedAt, &out.UpdatedAt)
+		&out.ShowcaseEligible, &out.BroadcastOnPublish, &out.SearchPriority, &out.IsActive, &out.SortOrder, &out.Version, &out.CreatedAt, &out.UpdatedAt)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return domainpackaging.Package{}, apperr.NotFound("Paket bulunamadı.")
 	}

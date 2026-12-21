@@ -11,6 +11,7 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 
 	"github.com/hkizilbulak/haradan-be/internal/application/authz"
+	"github.com/hkizilbulak/haradan-be/internal/domain/apperr"
 	domainstudfarm "github.com/hkizilbulak/haradan-be/internal/domain/studfarm"
 	"github.com/hkizilbulak/haradan-be/internal/transport/http/generated"
 	"github.com/hkizilbulak/haradan-be/internal/transport/http/middleware/authctx"
@@ -131,7 +132,7 @@ func (h *Handler) CreateStudFarm(c *gin.Context) {
 
 	var req generated.StudFarmCreateRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		h.respondError(c, h.logger, err)
+		h.respondError(c, h.logger, apperr.Validation("Geçersiz istek gövdesi."))
 		return
 	}
 
@@ -195,7 +196,7 @@ func (h *Handler) AddStudFarmNote(c *gin.Context, studFarmId openapi_types.UUID)
 
 	var req generated.StudFarmNoteCreateRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		h.respondError(c, h.logger, err)
+		h.respondError(c, h.logger, apperr.Validation("Geçersiz istek gövdesi."))
 		return
 	}
 
@@ -264,7 +265,7 @@ func (h *Handler) UpdateStudFarmNote(c *gin.Context, studFarmId openapi_types.UU
 	ctx := c.Request.Context()
 	var req generated.StudFarmNoteCreateRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		h.respondError(c, h.logger, err)
+		h.respondError(c, h.logger, apperr.Validation("Geçersiz istek gövdesi."))
 		return
 	}
 
@@ -290,7 +291,7 @@ func (h *Handler) UpdateStudFarm(c *gin.Context, id openapi_types.UUID) {
 
 	var req generated.StudFarmCreateRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		h.respondError(c, h.logger, err)
+		h.respondError(c, h.logger, apperr.Validation("Geçersiz istek gövdesi."))
 		return
 	}
 
@@ -323,6 +324,7 @@ func (h *Handler) UpdateStudFarm(c *gin.Context, id openapi_types.UUID) {
 func (h *Handler) requireAdminOrCallCenterBO(c *gin.Context) bool {
 	principal, ok := authctx.PrincipalFromContext(c.Request.Context())
 	if !ok {
+		h.respondError(c, h.logger, apperr.Unauthenticated(apperr.CodeUnauthenticated, "Kimlik doğrulama gerekli."))
 		return false
 	}
 	if err := authz.RequireAdminOrCallCenterBO(principal); err != nil {

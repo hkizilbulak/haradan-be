@@ -55,6 +55,9 @@ func (r *repository) GetAll(ctx context.Context, onlyActive bool) ([]bank_accoun
 		}
 		accounts = append(accounts, a)
 	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
 	return accounts, nil
 }
 
